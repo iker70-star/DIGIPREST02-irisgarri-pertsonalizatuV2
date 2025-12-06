@@ -1,0 +1,240 @@
+:root{
+  --bg:#ffffff;
+  --text:#111111;
+  --muted:#666666;
+  --primary:#0b6b2e;
+  --accent:#0066cc;
+  --danger:#b71c1c;
+  --font-size:18px;
+  --control-height:48px;
+  --focus-color: #ffde03; /* amarillo brillante para foco */
+  --focus-outline: 4px solid var(--focus-color);
+  --header-height:96px;
+  --footer-height:96px;
+}
+
+/* Reset / base */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:var(--font-size);
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Skip link */
+.skip-link{
+  position:fixed;
+  left:1rem;
+  top:-64px;
+  background:#000;
+  color:#fff;
+  padding:8px 12px;
+  z-index:999;
+  border-radius:6px;
+}
+.skip-link:focus{top:1rem;outline:none}
+
+/* Header */
+.site-header{
+  height:var(--header-height);
+  display:flex;
+  align-items:center;
+  border-bottom:2px solid #e6e6e6;
+  background:linear-gradient(180deg,#f7fff7,#f0fff0);
+  padding:0 1rem;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  gap:1rem;
+}
+.brand-link{display:inline-block}
+.brand-logo{display:block;max-height:64px;width:auto}
+
+.title-wrap{flex:1 1 auto;padding-left:1rem}
+#site-title{font-size:1.35rem;margin:0;color:var(--primary); text-shadow:none}
+.meta{margin:0;color:var(--muted);font-size:.9rem}
+
+/* Controls in header */
+.access-controls{display:flex;gap:.5rem;align-items:center}
+.control-btn{
+  height:var(--control-height);
+  min-width:48px;
+  padding:0 .8rem;
+  border-radius:8px;
+  border:2px solid rgba(0,0,0,.08);
+  background:#fff;
+  cursor:pointer;
+  font-size:1rem;
+}
+.control-btn[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* Main section centred and fits viewport */
+.sim-section{
+  max-width:920px;
+  margin:1rem auto;
+  padding:1.25rem;
+  min-height:calc(100vh - var(--header-height) - var(--footer-height) - 2rem);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  background:#fbfffb;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(11,107,46,0.06);
+}
+
+/* Forms */
+.form-row{display:flex;flex-direction:column;margin-bottom:0.9rem}
+.form-row label{font-weight:700;margin-bottom:.35rem;color:var(--text)}
+.control-row{display:flex;gap:.6rem;align-items:center}
+input[type="number"]{
+  height:44px;
+  padding:.5rem;
+  border-radius:8px;
+  border:2px solid #bfc9bf;
+  min-width:8rem;
+  font-size:1rem;
+  background: #fff;
+  color: var(--text);
+}
+.read-field{
+  height:44px;
+  padding:0 .6rem;
+  border-radius:8px;
+  border:2px solid #ddd;
+  background:#fff;
+  cursor:pointer;
+}
+
+.form-actions{display:flex;gap:.8rem;margin-top:1rem}
+button.primary{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:.6rem 1rem;
+  border-radius:8px;
+  min-height:48px;
+  cursor:pointer;
+}
+
+/* Focus styles (highly visible) */
+button.primary:focus, .control-btn:focus, .read-field:focus, input:focus, a:focus{
+  outline-offset:4px;
+  outline:var(--focus-outline);
+  box-shadow:0 0 0 4px rgba(255,222,3,0.14);
+}
+
+/* Result and success */
+.result{margin-top:1rem;font-size:1.05rem}
+.success-panel{margin-top:1.25rem;text-align:center}
+.success-text{font-weight:700;color:green}
+
+/* Screen-reader only */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* High contrast mode — mejoras fuertes y completas */
+.high-contrast {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #f0f0f0;
+  --primary: #ffd400; /* amarillo para acciones */
+  --accent: #00bfff;
+  --danger: #ff4d4d;
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Forzar colores en elementos clave */
+.high-contrast body,
+.high-contrast html,
+.high-contrast .sim-section,
+.high-contrast .site-header,
+.high-contrast .site-footer {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Encabezados muy legibles */
+.high-contrast #site-title,
+.high-contrast .sim-section h2,
+.high-contrast .meta {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+/* Inputs y controles en alto contraste */
+.high-contrast input[type="number"],
+.high-contrast .read-field,
+.high-contrast .control-btn,
+.high-contrast button.primary {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Botones primarios: amarillo sobre negro para máxima visibilidad */
+.high-contrast button.primary {
+  background: #ffd400 !important;
+  color: #000000 !important;
+  border: 2px solid #ffd400 !important;
+}
+
+/* Botones de control: amarillo con borde blanco */
+.high-contrast .control-btn[aria-pressed="true"] {
+  background: #ffd400 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Lectura / iconos: hacerlos visibles */
+.high-contrast .read-field {
+  background: #000000 !important;
+  color: #ffd400 !important;
+  border-radius: 8px;
+  border: 2px solid #ffd400 !important;
+}
+
+/* Enfocar líneas: amarillo brillante */
+.high-contrast input:focus,
+.high-contrast .read-field:focus,
+.high-contrast .control-btn:focus,
+.high-contrast button.primary:focus {
+  outline: 4px solid var(--focus-color) !important;
+  box-shadow: 0 0 0 6px rgba(255,222,3,0.18) !important;
+}
+
+/* Contraste en mensajes de error y éxito */
+.high-contrast .result strong { color: #ffd400 !important; }
+.high-contrast .result strong[style*="color:#b71c1c"] { color: #ff8a8a !important; background: #220000 !important; padding: 4px 6px; border-radius:4px; }
+
+/* Footer/logo: asegurar visibilidad */
+.high-contrast .logo-wrap img { filter: none; opacity:1; }
+
+/* Footer and header border emphasis */
+.high-contrast .site-header,
+.high-contrast .site-footer {
+  box-shadow: 0 2px 0 #ffffff14 inset, 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+/* Ensure titles keep high contrast in small screens */
+@media (max-width:720px){
+  .high-contrast #site-title { font-size:1.25rem !important; }
+  .header-inner { gap:.6rem }
+  .brand-logo { max-height:56px }
+  .title-wrap { padding-left:.5rem }
+}
+
+/* Small polish: large clickable areas for inputs / buttons */
+input[type="number"], .read-field, .control-btn, button.primary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
